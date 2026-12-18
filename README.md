@@ -62,7 +62,7 @@ AI_Predictive_Maintenance_SCADA/
 Clone the repository:
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/kevin-zeroseven/AI-Predictive-Maintenance-SCADA.git
 cd AI-Predictive-Maintenance-SCADA
 ```
 
