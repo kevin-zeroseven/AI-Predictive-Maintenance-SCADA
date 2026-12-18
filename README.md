@@ -42,9 +42,14 @@ Results are based on the NASA C-MAPSS FD001 benchmark.
 AI_Predictive_Maintenance_SCADA/
 ├── data/
 │   └── raw/
+│       ├── train_FD001.txt
+│       ├── test_FD001.txt
+│       └── RUL_FD001.txt
 ├── models/
-├── notebooks/
+│   └── Trained ML models and feature files
 ├── reports/
+│   ├── engine_health_report.csv
+│   └── maintenance_decision_report.csv
 ├── src/
 │   ├── anomaly_detection_engine.py
 │   ├── health_monitoring_engine.py
@@ -52,21 +57,40 @@ AI_Predictive_Maintenance_SCADA/
 │   ├── rul_feature_generator.py
 │   ├── rul_prediction_engine.py
 │   └── run_health_monitoring.py
+├── 01_dataset_exploration.ipynb
 ├── dashboard.py
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ## Installation
 
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/kevin-zeroseven/AI-Predictive-Maintenance-SCADA.git
+```
+
+```bash
 cd AI-Predictive-Maintenance-SCADA
 ```
 
-Install dependencies:
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the environment
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -78,11 +102,22 @@ pip install -r requirements.txt
 python -m streamlit run dashboard.py
 ```
 
+The Streamlit application will open locally in your browser.
+
 ## SCADA Integration
 
 The project is being extended using Inductive Automation Ignition.
 
 The Ignition gateway, initial project, and tag structure have been configured. Python-to-Ignition telemetry communication and complete OPC UA integration remain under development.
+
+### Planned Integration
+
+- Engine telemetry exchange.
+- OPC UA communication.
+- Real-time engine parameter monitoring.
+- Transfer of predicted RUL values.
+- Anomaly detection alerts.
+- Maintenance priority monitoring.
 
 ## Project Status
 
